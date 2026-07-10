@@ -2,8 +2,8 @@ import java.io.*;
 import java.net.*;
 import java.util.Scanner;
 
-public class Sender {
-    public static void main(String[] args) {
+public class Sender1 {
+    public static void main() {
         String host = "localhost";
         int port = 11000;
 
@@ -12,34 +12,34 @@ public class Sender {
              BufferedReader input = new BufferedReader(new InputStreamReader(socket.getInputStream()));
              Scanner consoleInput = new Scanner(System.in)) {
 
-            System.out.println("[Sender] Verbunden mit Empfänger!");
+            System.out.println("[Spieler1] verbunden");
             System.out.println("--- Chat gestartet (Schreibe 'bye' zum Beenden) ---");
 
             while (true) {
                 // 1. Nachricht in die Konsole eintippen
                 System.out.print("Deine Nachricht: ");
-                String myMessage = consoleInput.nextLine();
+                String nachricht = consoleInput.nextLine();
 
                 // Nachricht an den Empfänger senden
-                output.println(myMessage);
+                output.println(nachricht);
 
-                if (myMessage.equalsIgnoreCase("bye")) {
-                    System.out.println("[Sender] Chat beendet.");
+                if (nachricht.equalsIgnoreCase("bye")) {
+                    System.out.println("[Sender1] Chat beendet.");
                     break;
                 }
 
                 // 2. Auf die Antwort des Empfängers warten
-                String responseFromReceiver = input.readLine();
-                if (responseFromReceiver == "bye"|| responseFromReceiver.equalsIgnoreCase("bye")) {
-                    System.out.println("[Sender] Der Empfänger hat den Chat verlassen.");
+                String antwort = input.readLine();
+                if (antwort == "null"|| antwort.equalsIgnoreCase("bye")) {
+                    System.out.println("[Sender1] Der Empfänger hat den Chat verlassen.");
                     break;
                 }
 
-                System.out.println("Empfänger: " + responseFromReceiver);
+                System.out.println("Empfänger: " + antwort);
             }
 
         } catch (IOException e) {
-            System.out.println("[Sender] Fehler: " + e.getMessage());
+            System.out.println("[Sender1] Fehler: " + e.getMessage());
         }
     }
 }
